@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silas Studio | Websites op maat in Driebergen en Utrecht</title>
+<meta name="description" content="Ik ben Silas, zelfstandig webdesigner uit Driebergen. Probeer drie stijlen, bekijk mijn werk en vraag een eerste schets aan voor je bedrijf.">
+<meta name="theme-color" content="#F5F3EE">
+<meta property="og:title" content="Silas Studio | Websites met een eigen gezicht">
+<meta property="og:description" content="Van bouwbedrijf tot webshop. Probeer drie interactieve voorbeelden en bekijk mijn werk.">
+<meta property="og:image" content="https://jumbootje1212.github.io/silas-studio-showcase/assets/hero.webp">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
+</head>
+<body id="boven">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="spark" viewBox="0 0 50 50"><path d="M25 0v50M0 25h50M7.32 7.32l35.36 35.36m0-35.36L7.32 42.68" stroke="currentColor" stroke-width="8"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M13 3h8v8m0-8L10 14"/></symbol>
+<symbol id="hammer" viewBox="0 0 24 24"><path d="m14 11-10 11-3-3L12 9m-4-4 3-3h5l7 7-5 5-7-7-3-2Z"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm5 3V5a3 3 0 1 1 6 0v5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3h13v2"/></symbol>
+</svg>
+<a class="skip" href="#inhoud">Naar inhoud</a>
+<header><div class="wrap bar">
+<a class="brand" href="#boven" aria-label="Silas Studio, naar boven"><svg class="icon " aria-hidden="true"><use href="#spark"/></svg>Silas<span>Studio</span></a>
+<nav id="menu" aria-label="Hoofdnavigatie">
+<a href="#stijlen">Stijlen</a><a href="#werk">Mijn werk</a><a href="#werkwijze">Werkwijze</a>
+</nav>
+<a href="#contact" class="pill top-cta">Contact <svg class="icon " aria-hidden="true"><use href="#mail"/></svg></a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu openen"><span></span><span></span></button>
+</div></header>
+<main id="inhoud">
+<section class="hero wrap" aria-labelledby="titel">
+<div class="intro">
+<p class="mono location"><svg class="icon " aria-hidden="true"><use href="#pin"/></svg> Driebergen, regio Utrecht</p>
+<h1 id="titel">Websites met<br>een eigen <em>gezicht</em><b>.</b></h1>
+<p class="lead">Ik ben Silas, zelfstandig webdesigner. Ik bouw snelle websites op maat voor een vaste prijs. Ook op mobiel is een offerte zo aangevraagd.</p>
+<a class="pill primary" href="#stijlen">Bekijk de voorbeelden <svg class="icon " aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+<div class="visual" aria-hidden="true">
+<div class="ghost">STUDIO</div>
+<div class="machine"><img src="assets/hero.webp" alt="" width="1080" height="1080" fetchpriority="high"></div>
+<svg class="seal" viewBox="0 0 130 130">
+<defs><path id="circle" d="M65 65m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/></defs>
+<circle cx="65" cy="65" r="64" fill="#141615"/>
+<text><textPath href="#circle" textLength="293">100% OP MAAT ✦ 100% OP MAAT ✦ </textPath></text>
+<g color="#ff5927" transform="translate(36 36) scale(1.16)"><path d="M25 0v50M0 25h50M7.32 7.32l35.36 35.36m0-35.36L7.32 42.68" stroke="currentColor" stroke-width="8"/></g>
+</svg>
+<span class="cross c1"></span><span class="cross c2"></span><span class="cross c3"></span>
+</div>
+</section>
+<section class="lab dark" id="stijlen" aria-labelledby="lab-title">
+<div class="wrap">
+<div class="lab-head">
+<div><p class="mono eyebrow"><span></span> Interactieve demo</p>
+<h2 id="lab-title">Drie stijlen<b>.</b></h2></div>
+<div class="tabs" role="tablist" aria-label="Kies een stijl">
+<button role="tab" id="t0" aria-selected="true" tabindex="0" aria-controls="p0"><svg class="icon " aria-hidden="true"><use href="#hammer"/></svg><span>Ambacht & Bouw</span></button>
+<button role="tab" id="t1" aria-selected="false" tabindex="-1" aria-controls="p1"><svg class="icon " aria-hidden="true"><use href="#bolt"/></svg><span>Techniek & Installatie</span></button>
+<button role="tab" id="t2" aria-selected="false" tabindex="-1" aria-controls="p2"><svg class="icon " aria-hidden="true"><use href="#bag"/></svg><span>Merk & Webshop</span></button>
+</div></div>
+<p class="guide">Kies een stijl en probeer de functies in het voorbeeld.</p>
+<div class="showroom">
+<article id="p0" role="tabpanel" aria-labelledby="t0" class="demo craft">
+<img src="assets/bouw.webp" width="1000" height="667" alt="Houten aanbouw met glazen gevel in het avondlicht">
+<div class="mocktop"><strong>Vorm<span>hout</span></strong><span>Houtbouw &amp; renovatie</span></div>
+<div class="pitch"><h3>Meer ruimte.<br><em>Meer thuis.</em></h3>
+<button class="try" data-demo="0">Stel je aanbouw samen <svg class="icon " aria-hidden="true"><use href="#hammer"/></svg></button></div>
+</article>
+<article id="p1" role="tabpanel" aria-labelledby="t1" class="demo tech" hidden>
+<img src="assets/tech.webp" width="1000" height="667" loading="lazy" alt="Buitenunit van een warmtepomp">
+<div class="mocktop"><strong><svg class="icon " aria-hidden="true"><use href="#bolt"/></svg> VOLT<span>/</span></strong><span>Installatietechniek</span></div>
+<div class="pitch"><p class="mono">Warmtepompen</p><h3>Slim verwarmen<br>begint <span>hier.</span></h3>
+<button class="try" data-demo="1">Plan een adviesgesprek <svg class="icon " aria-hidden="true"><use href="#bolt"/></svg></button></div>
+</article>
+<article id="p2" role="tabpanel" aria-labelledby="t2" class="demo shop" hidden>
+<img src="assets/shop.webp" width="1000" height="1000" loading="lazy" alt="Zwarte pet met geborduurd sterlogo">
+<div class="mocktop"><strong>OFFGRID</strong><span>Collectie / Accessoires</span></div>
+<div class="pitch"><h3>Canvas cap</h3><p>Zwart &nbsp; / &nbsp; Verstelbaar</p>
+<button class="try" data-demo="2">In winkelmand <svg class="icon " aria-hidden="true"><use href="#bag"/></svg></button></div>
+</article>
+</div>
+<div class="lab-foot"><span class="frost">Voorbeeld</span><p id="demo-note" aria-live="polite">Laat klanten hun wensen invullen voor een offerte op maat.</p></div>
+</div></section>
+<section class="wrap block" id="werk" aria-labelledby="work-title">
+<p class="mono eyebrow"><span></span> Portfolio</p>
+<h2 id="work-title">Mijn werk<b>.</b></h2>
+<div class="portfolio">
+<a class="project" target="_blank" rel="noopener noreferrer" href="https://jumbootje1212.github.io/charvat-hoveniers-demo/" aria-label="Peter Charvát Hoveniers bekijken in nieuw tabblad"><div class="shot"><img src="assets/charvat.webp" width="1000" height="649" loading="lazy" alt="Startpagina van Peter Charvát Hoveniers"></div><div class="projecttitle"><h3>Peter Charvát Hoveniers</h3><svg class="icon " aria-hidden="true"><use href="#open"/></svg></div><p>Een tuin in beeld, met een interactieve rekenhulp voor een eerste prijsindicatie.</p><small>Herontwerp bekijken</small></a>
+<a class="project" target="_blank" rel="noopener noreferrer" href="https://kade-m1-studio.magneticmint18.chatgpt.site" aria-label="KADE M1 bekijken in nieuw tabblad"><div class="shot"><img src="assets/kade.webp" width="1000" height="649" loading="lazy" alt="Startpagina van KADE M1"></div><div class="projecttitle"><h3>KADE M1</h3><svg class="icon " aria-hidden="true"><use href="#open"/></svg></div><p>Een webshopconcept voor skateschoenen. Vergelijk kleuren en kies je maat.</p><small>Webshopconcept bekijken</small></a>
+</div>
+</section>
+<section class="wrap block split process" id="werkwijze" aria-labelledby="how-title">
+<div><p class="mono eyebrow"><span></span> Werkwijze</p><h2 id="how-title">Hoe het <em>werkt</em><b>.</b></h2></div>
+<ol>
+<li><h3>Eerst een schets</h3><p>Ik bekijk je huidige site en maak een korte schets voor je bedrijf.</p></li>
+<li><h3>Jij beslist</h3><p>Je ziet wat ik voor ogen heb en wat het kost. We gaan alleen verder als je het echt wat vindt.</p></li>
+<li><h3>Binnen een paar dagen live</h3><p>Ik bouw en test je site, ook op mobiel. Je betaalt de vaste prijs die we vooraf afspreken.</p></li>
+</ol></section>
+<section class="dark contact" id="contact" aria-labelledby="contact-title">
+<div class="wrap block split">
+<div><p class="mono eyebrow"><span></span> Contact</p><h2 id="contact-title">Een schets voor<br><em>jouw bedrijf?</em></h2>
+<p>Vertel me wat je doet en wat je klanten op je site moeten kunnen. Of mail me direct.</p>
+<a class="email" href="mailto:silasbolks@gmail.com">silasbolks@gmail.com <svg class="icon " aria-hidden="true"><use href="#mail"/></svg></a>
+</div>
+<form id="request" action="mailto:silasbolks@gmail.com" method="post" enctype="text/plain">
+<label>Je naam<input name="naam" maxlength="70" autocomplete="name" required placeholder="Voor- en achternaam"></label>
+<label>Je website <span>(optioneel)</span><input name="site" autocomplete="url" maxlength="170" inputmode="url" placeholder="jouwbedrijf.nl"></label>
+<label>Wat wil je laten zien?<textarea name="vraag" rows="3" maxlength="550" placeholder="Ik wil graag een eerste schets voor..." required></textarea></label>
+<p class="handoff">Dit opent een concept in je mailapp. Je verstuurt de e-mail zelf.</p>
+<button class="primary pill" type="submit">Open mijn mailapp <svg class="icon " aria-hidden="true"><use href="#mail"/></svg></button>
+<div id="fallback" hidden><p role="status">Geen mailapp geopend? Kopieer je aanvraag en mail die naar silasbolks@gmail.com.</p>
+<button type="button" class="copy"><svg class="icon " aria-hidden="true"><use href="#copy"/></svg> <span>Kopieer aanvraag</span></button><textarea hidden readonly aria-label="Aanvraag om te kopiëren"></textarea></div>
+</form>
+</div></section>
+</main>
+<footer class="dark"><div class="wrap bar"><a class="brand" href="#boven" aria-label="Silas Studio, naar boven"><svg class="icon " aria-hidden="true"><use href="#spark"/></svg>Silas<span>Studio</span></a><a href="#boven">Terug naar boven</a></div></footer>
+<dialog aria-labelledby="demo-title"><div class="dialoginner"><div class="dialogbar"><span class="mono">Interactief voorbeeld</span><button aria-label="Sluiten" id="dismiss"><svg class="icon " aria-hidden="true"><use href="#close"/></svg></button></div>
+<div id="interaction"></div>
+<p class="notice">Dit is een demo. Er wordt niets verstuurd of besteld.</p>
+<button id="transfer" class="pill">Ook zoiets op mijn site</button></div></dialog>
+</body></html>
