@@ -52,7 +52,7 @@ h1 span,h2 span{color:var(--accent)}
 .price,.calculator{font-size:clamp(.875rem,1.32cqw,1.05rem);border-radius:60px;min-height:46px;color:#192318;background:#faf9ef;font-weight:630;letter-spacing:-.025em}
 .price{padding:0 21px;gap:11px}
 .price svg{font-size:1.18em}
-.price:hover{background:white;transform:translateY(-2px)}
+.price:hover{background:#e5e9d8}
 .price[aria-expanded=true]{background:none;color:#fff;padding:0;min-height:25px;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;margin-bottom:8px}
 .price[aria-expanded=true] svg{display:none}
 .calculator{padding:3px;gap:8px;font-variant-numeric:tabular-nums}
