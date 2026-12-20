@@ -1,141 +1,143 @@
 'use strict';
-const one = selector => document.querySelector(selector);
-const menu = one('#menu');
-const burger = one('#burger');
-function setMenu(open) {
-  burger.setAttribute('aria-expanded', String(open));
-  burger.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
-  menu.classList.toggle('open', open);
-}
-burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-document.addEventListener('click', event => {
-  if (!burger.contains(event.target)) setMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.classList.contains('open')) {
-    setMenu(false);
-    burger.focus();
-  }
-});
-matchMedia('(min-width:721px)').addEventListener('change', () => setMenu(false));
 
-const tabs = [...document.querySelectorAll('[role=tab]')];
-const explanations = [
-  'Laat klanten hun wensen invullen voor een offerte op maat.',
-  'Laat klanten zelf een terugbelmoment kiezen voor advies.',
-  'Laat bezoekers een product toevoegen en het aantal aanpassen.'
-];
-function switchStyle(index) {
-  tabs.forEach((tab, i) => {
-    tab.setAttribute('aria-selected', String(i === index));
-    tab.tabIndex = i === index ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index;
-  });
-  one('#demo-note').textContent = explanations[index];
-}
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => switchStyle(index));
-  tab.addEventListener('keydown', event => {
-    const target = {Home:0, End:2, ArrowLeft:(index+2)%3, ArrowRight:(index+1)%3}[event.key];
-    if (target === undefined) return;
-    event.preventDefault();
-    switchStyle(target);
-    tabs[target].focus();
-  });
-});
+const $ = selector => document.querySelector(selector);
+const frame = $('.compare');
+const grip = $('.grip');
+const estimate = $('.estimate');
+const price = $('.price');
+const calculator = $('#calculator');
+const small = matchMedia('(max-width: 700px)');
+let position = small.matches ? 38 : 44;
+let pointer = null;
+let offset = 0;
+let originX = 0;
+let touchPending = false;
+let hint;
+let interacted = false;
 
-const dialog = one('dialog');
-const interaction = one('#interaction');
-const request = one('#request');
-const wishes = [
-  'een interactieve offerteaanvraag voor mijn klanten',
-  'een keuze voor een terugbelmoment op mijn website',
-  'een webshop met een interactieve winkelmand'
-];
-let demo, amount = 0, lastSuggestion = '';
-const examples = [
-  `<h3 id="demo-title">Stel je aanbouw samen</h3>
-   <label>Gevelbekleding<select id="wood"><option>Eikenhout</option><option>Douglas</option><option>Zwart gebeitst hout</option></select></label>
-   <label>Oppervlakte<input id="area" type="range" min="6" max="60" step="1" value="18"></label>
-   <p>Op je offerteaanvraag</p><p class="summary" role="status"></p>`,
-  `<h3 id="demo-title">Wanneer wil je advies?</h3>
-   <label>Ik wil meer weten over<select id="topic"><option>Een warmtepomp</option><option>Vloerverwarming</option><option>Onderhoud</option></select></label>
-   <label>Bel me bij voorkeur<select id="moment"><option>In de ochtend</option><option>In de middag</option><option>In de avond</option></select></label>
-   <p>Je terugbelverzoek</p><p class="summary" role="status"></p>`,
-  `<h3 id="demo-title">Je winkelmand</h3>
-   <div class="quantity"><img src="assets/shop.webp" alt="Zwarte canvas pet"><button aria-label="Eén minder" id="less">−</button><output id="number"></output><button aria-label="Eén meer" id="more">+</button></div>
-   <p class="summary" role="status"></p>`
-];
-function refresh() {
-  let text;
-  if (demo === 0) text = 'Aanbouw van ' + one('#area').value + ' m² · ' + one('#wood').value;
-  if (demo === 1) text = one('#topic').value + ' · ' + one('#moment').value.toLowerCase();
-  if (demo === 2) {
-    one('#less').disabled = amount === 0;
-    one('#number').value = amount;
-    text = amount ? amount + ' × Canvas cap, zwart' : 'Je winkelmand is leeg.';
-  }
-  one('.summary').textContent = text;
+function render(value) {
+  position = Math.min(100, Math.max(0, value));
+  frame.style.setProperty('--wipe', position + '%');
+  const percent = Math.round(position);
+  grip.setAttribute('aria-valuenow', percent);
+  grip.setAttribute('aria-valuetext', percent + '% oud, ' + (100 - percent) + '% nieuw');
+  const width = frame.clientWidth;
+  const x = width * position / 100;
+  $('.before').style.opacity = x < $('.before').offsetWidth + 18 ? 0 : 1;
+  $('.after').style.opacity = width - x < $('.after').offsetWidth + 18 ? 0 : 1;
+  const left = estimate.getBoundingClientRect().left - frame.getBoundingClientRect().left;
+  const obscured = left < x + 1;
+  estimate.inert = obscured;
 }
-document.querySelectorAll('.try').forEach(button => button.addEventListener('click', () => {
-  demo = Number(button.dataset.demo);
-  interaction.innerHTML = examples[demo];
-  if (demo === 2) {
-    amount++;
-    one('#less').onclick = () => { amount--; refresh(); };
-    one('#more').onclick = () => { amount++; refresh(); };
-  }
-  refresh();
-  dialog.showModal();
-}));
-interaction.addEventListener('input',refresh);
-one('#dismiss').onclick = () => dialog.close();
-dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-one('#transfer').onclick = () => {
-  dialog.close();
-  const field = request.elements.vraag;
-  if (!field.value.trim() || field.value === lastSuggestion) {
-    field.value = 'Ik wil graag een eerste schets met ' + wishes[demo] + '.';
-    lastSuggestion = field.value;
-    one('#fallback').hidden = true;
-  }
-  location.hash = 'contact';
-  request.elements.naam.focus({preventScroll:true});
-};
 
-const fallback = one('#fallback');
-function message() {
-  const values = request.elements;
-  return ['Hoi Silas,', '', values.vraag.value.trim(), '',
-    values.site.value.trim() ? 'Mijn website: ' + values.site.value.trim() + '\n' : '',
-    'Groet,', values.naam.value.trim()].join('\n');
+function stopHint() {
+  interacted = true;
+  cancelAnimationFrame(hint);
 }
-request.addEventListener('input', event => {
-  if (event.target.name) event.target.setCustomValidity('');
-  fallback.hidden = true;
+
+function move(event) {
+  const box = frame.getBoundingClientRect();
+  render(100 * (event.clientX - box.left - offset) / box.width);
+}
+frame.addEventListener('pointerdown', event => {
+  stopHint();
+  if (!event.isPrimary || event.button !== 0 || event.target.closest('button,.estimate') || pointer !== null) return;
+  pointer = event.pointerId;
+  originX = event.clientX;
+  touchPending = event.pointerType === 'touch' && !grip.contains(event.target);
+  offset = grip.contains(event.target) ? event.clientX - frame.getBoundingClientRect().left - position * frame.clientWidth / 100 : 0;
+  frame.setPointerCapture(pointer);
+  grip.focus({preventScroll:true});
+  frame.classList.add('dragging');
+  if (!touchPending) move(event);
 });
-request.addEventListener('submit', event => {
+frame.addEventListener('pointermove', event => {
+  if (pointer !== event.pointerId) return;
+  if (touchPending && Math.abs(event.clientX - originX) < 6) return;
+  touchPending = false;
+  move(event);
+});
+function endDrag(event) {
+  if (pointer !== event.pointerId) return;
+  if (event.type === 'pointerup') move(event);
+  pointer = null;
+  frame.classList.remove('dragging');
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(type => frame.addEventListener(type, endDrag));
+grip.addEventListener('keydown', event => {
+  const step = event.shiftKey ? 10 : 2;
+  const keys = {ArrowLeft:-step,ArrowRight:step,ArrowUp:step,ArrowDown:-step,PageUp:10,PageDown:-10,Home:-100,End:100};
+  if (!Object.hasOwn(keys,event.key)) return;
   event.preventDefault();
-  for (const field of [request.elements.naam,request.elements.vraag]) {
-    if (!field.value.trim()) {
-      field.setCustomValidity('Vul dit veld in.');
-      field.reportValidity();
-      return;
-    }
-  }
-  one('.copy span').textContent = 'Kopieer aanvraag';
-  one('#fallback textarea').hidden = true;
-  fallback.hidden = false;
-  location.href = 'mailto:silasbolks@gmail.com?subject=' + encodeURIComponent('Schets aanvragen bij Silas Studio') + '&body=' + encodeURIComponent(message());
+  stopHint();
+  render(position + keys[event.key]);
 });
-one('.copy').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(message());
-    one('.copy span').textContent = 'Aanvraag gekopieerd';
-  } catch {
-    const field = one('#fallback textarea');
-    field.hidden = false;
-    field.value = message();
-    field.select();
+
+render(position);
+new ResizeObserver(() => render(position)).observe(frame);
+small.addEventListener('change', () => {
+  if (!interacted) render(small.matches ? 38 : 44);
+});
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  window.addEventListener('load', () => {
+    const start = performance.now() + 390;
+    const origin = position;
+    function nudge(time) {
+      if (interacted) return;
+      const t = Math.max(0, Math.min(1, (time - start) / 1250));
+      if (t > 0) render(origin - 6 * Math.sin(Math.PI * t) ** 2);
+      if (t < 1) hint = requestAnimationFrame(nudge);
+    }
+    hint = requestAnimationFrame(nudge);
+  }, {once:true});
+}
+
+// Illustrative starting price, using the landscaping demo's basic rate.
+let area = 60;
+function updateQuote(delta) {
+  area = Math.max(40, Math.min(400, area + delta));
+  $('#less').disabled = area === 40;
+  $('#more').disabled = area === 400;
+  $('#size').textContent = area + ' m²';
+  $('#total').textContent = 'vanaf € ' + (area * 55).toLocaleString('nl-NL');
+  render(position);
+}
+price.addEventListener('click', () => {
+  stopHint();
+  calculator.hidden = !calculator.hidden;
+  price.setAttribute('aria-expanded', !calculator.hidden);
+  $('.price span').textContent = calculator.hidden ? 'Bereken richtprijs' : 'Sluit rekenhulp';
+  updateQuote(0);
+  if (estimate.inert) {
+    render(Math.min(position, small.matches ? 24 : 36));
+    price.focus({preventScroll:true});
   }
-};
+});
+$('#less').onclick = () => updateQuote(-10);
+$('#more').onclick = () => updateQuote(10);
+
+const copy = $('#copyEmail');
+const address = $('.actions a span').textContent;
+let reset;
+copy.addEventListener('click',async () => {
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(address);
+    copied = true;
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents($('.actions a span'));
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try { copied = document.execCommand('copy'); } catch {}
+    if (copied) selection.removeAllRanges();
+  }
+  $('#copyEmail span').textContent = copied ? 'E-mailadres gekopieerd' : 'Selectie klaar om te kopiëren';
+  $('#copyEmail use').setAttribute('href', copied ? '#check' : '#copy');
+  clearTimeout(reset);
+  reset = setTimeout(() => {
+    $('#copyEmail span').textContent = 'Kopieer e-mailadres';
+    $('#copyEmail use').setAttribute('href','#copy');
+  },2400);
+});
