@@ -10,6 +10,7 @@ const small = matchMedia('(max-width: 700px)');
 let position = small.matches ? 38 : 44;
 let pointer = null;
 let offset = 0;
+let edgeShift = 0;
 let originX = 0;
 let touchPending = false;
 let hint;
@@ -37,7 +38,10 @@ function stopHint() {
 
 function move(event) {
   const box = frame.getBoundingClientRect();
-  render(100 * (event.clientX - box.left - offset) / box.width);
+  // At either end the grip stays inside the frame. Ease that inset out as it moves.
+  const travel = Math.abs(event.clientX - originX);
+  const correction = edgeShift * Math.max(0, 1 - travel / (grip.offsetWidth * .7));
+  render(100 * (event.clientX - box.left - offset - correction) / box.width);
 }
 frame.addEventListener('pointerdown', event => {
   stopHint();
@@ -45,7 +49,11 @@ frame.addEventListener('pointerdown', event => {
   pointer = event.pointerId;
   originX = event.clientX;
   touchPending = event.pointerType === 'touch' && !grip.contains(event.target);
-  offset = grip.contains(event.target) ? event.clientX - frame.getBoundingClientRect().left - position * frame.clientWidth / 100 : 0;
+  const handle = grip.getBoundingClientRect();
+  const box = frame.getBoundingClientRect();
+  const center = handle.left + handle.width / 2;
+  offset = grip.contains(event.target) ? event.clientX - center : 0;
+  edgeShift = grip.contains(event.target) ? center - box.left - position * box.width / 100 : 0;
   frame.setPointerCapture(pointer);
   grip.focus({preventScroll:true});
   frame.classList.add('dragging');
