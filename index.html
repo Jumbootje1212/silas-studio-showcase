@@ -3,127 +3,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F5F3EE">
-  <title>Silas Studio | Websites op maat in de regio Utrecht</title>
-  <meta name="description" content="Vergelijk oud en nieuw, bekijk drie werkende websites en vraag vrijblijvend een eerste schets aan bij Silas uit Driebergen.">
-  <meta property="og:title" content="Silas Studio | Je website, maar dan beter.">
-  <meta property="og:description" content="Schuif van oud naar nieuw en bekijk drie live voorbeelden.">
-  <meta property="og:image" content="https://jumbootje1212.github.io/silas-studio-showcase/assets/tuin.webp">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Silas Bolks — Portfolio | Silas Studio</title>
+  <meta name="description" content="Portfolio van Silas Bolks uit Driebergen. Bekijk drie websites, twee 3D-productfilms in Blender Cycles en de interactieve demo van StukkenBinnen.">
+  <meta property="og:title" content="Silas Bolks — Silas Studio">
+  <meta property="og:description" content="Websites, 3D-productfilms en digitale producten van Silas Bolks.">
+  <meta property="og:image" content="https://jumbootje1212.github.io/silas-studio-showcase/assets/tuinkantoor.webp">
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="studio.css">
-  <script defer src="studio.js"></script>
+  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css?v=portfolio">
+  <script defer src="studio.js?v=portfolio"></script>
 </head>
-<body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="star" viewBox="0 0 50 50"><path d="M25 0v50M0 25h50M7.32 7.32l35.36 35.36m0-35.36L7.32 42.68" stroke="currentColor" stroke-width="8"/></symbol>
-  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16H3V5a2 2 0 0 1 2-2h10v2"/></symbol>
-  <symbol id="check" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
-  <symbol id="leaf" viewBox="0 0 44 44"><path d="M20 40C18 27 23 9 40 4c0 20-6 28-20 30M19 38C6 36 2 27 3 14c10 2 15 7 16 15m1 5 12-18m-14 19-9-13"/></symbol>
-  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M8 7h8m-8 5h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol>
-</svg>
-<main>
-  <section class="hero wrap" aria-labelledby="headline">
-    <header>
-      <div class="brand"><svg aria-hidden="true"><use href="#star"/></svg>Silas<span>Studio</span></div>
-      <nav aria-label="Navigatie">
-        <a href="#werk">Voorbeelden</a>
-        <a href="#contact" class="button dark">Contact <svg aria-hidden="true"><use href="#up"/></svg></a>
-      </nav>
-    </header>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16H3V5a2 2 0 0 1 2-2h10v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
+    <symbol id="play" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M3 1.5v13L14 8z"/></symbol>
+  </svg>
+
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.svg" width="28" height="28" alt="">Silas<span>Studio</span></a>
+    <nav aria-label="Portfolio">
+      <a href="#werk">Websites</a>
+      <a href="#films">3D-films</a>
+      <a href="#product">Product</a>
+    </nav>
+    <a class="contact-link" href="#contact">Contact <svg aria-hidden="true"><use href="#up"/></svg></a>
+  </header>
+
+  <main class="wrap">
     <div class="intro">
-      <h1 id="headline">Je website, maar dan <em>beter</em><span>.</span></h1>
-      <p>Ik bouw snelle websites op maat voor ondernemers in de regio Utrecht.</p>
+      <div>
+        <p class="role">Ontwerper &amp; ontwikkelaar</p>
+        <h1>Silas <em>Bolks</em><span>.</span></h1>
+      </div>
+      <p class="bio">Ik ontwerp en bouw websites en digitale producten. In Blender maak ik 3D-films die laten zien hoe een product in elkaar zit.</p>
     </div>
 
-    <div class="compare" role="group" aria-label="Ontwerpvoorbeeld voor een fictief hoveniersbedrijf">
-      <span id="instructions" class="sr">Schuif naar links voor de nieuwe versie en naar rechts voor de oude situatie. Gebruik de pijltjestoetsen, Home of End.</span>
-      <div class="divider">
-        <span class="grip" role="slider" tabindex="0" aria-label="Vergelijk oud en nieuw" aria-describedby="instructions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" aria-orientation="horizontal"><svg aria-hidden="true"><use href="#arrow"/></svg>Sleep<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+    <section id="werk" aria-labelledby="websites">
+      <div class="heading">
+        <span class="number" aria-hidden="true">01</span>
+        <h2 id="websites">Websites</h2>
+        <span class="note">Live demo’s</span>
       </div>
-      <div class="modern">
-        <img class="garden" src="assets/tuin.webp" width="1858" height="846" alt="" fetchpriority="high" draggable="false">
-        <div class="new-head" aria-hidden="true">
-          <div class="mark"><svg><use href="#leaf"/></svg>Veld &amp; Vorm</div>
-          <div class="disciplines"><span>Ontwerp</span><span>Aanleg</span><span>Onderhoud</span></div>
-        </div>
-        <div class="message">
-          <div class="tagline" aria-hidden="true">Een tuin om<br>in te <em>leven.</em></div>
-          <div class="estimate">
-            <button type="button" class="price" aria-expanded="false" aria-controls="calculator"><svg aria-hidden="true"><use href="#calc"/></svg><span>Bereken richtprijs</span></button>
-            <div class="calculator" id="calculator" hidden>
-              <button type="button" id="less" aria-label="Tien vierkante meter minder">−</button>
-              <output aria-live="polite" aria-label="Voorbeeldprijs tuinaanleg"><span id="size"></span><span id="total"></span></output>
-              <button type="button" id="more" aria-label="Tien vierkante meter meer">+</button>
-            </div>
+      <div class="grid sites">
+        <a class="project" target="_blank" rel="noopener noreferrer" href="https://jumbootje1212.github.io/charvat-hoveniers-demo/">
+          <div class="preview"><img src="assets/charvat.webp" alt="" width="1000" height="649" fetchpriority="high"></div>
+          <div class="caption">
+            <div><h3>Peter Charvát Hoveniers</h3><p>Richtprijs voor tuinaanleg</p></div>
+            <span class="visit"><svg aria-hidden="true"><use href="#up"/></svg></span>
           </div>
-        </div>
+          <span class="sr">Open website in nieuw tabblad</span>
+        </a>
+        <a class="project" target="_blank" rel="noopener noreferrer" href="https://jumbootje1212.github.io/vormhout-maatwerk-demo/">
+          <div class="preview"><img src="assets/vormhout.webp" alt="" width="1000" height="649"></div>
+          <div class="caption">
+            <div><h3>Vormhout Maatwerk</h3><p>Interieurbouw en materiaalkeuze</p></div>
+            <span class="visit"><svg aria-hidden="true"><use href="#up"/></svg></span>
+          </div>
+          <span class="sr">Open website in nieuw tabblad</span>
+        </a>
+        <a class="project" target="_blank" rel="noopener noreferrer" href="https://kade-m1-studio.magneticmint18.chatgpt.site">
+          <div class="preview"><img src="assets/kade.webp" alt="" width="1000" height="649"></div>
+          <div class="caption">
+            <div><h3>KADE M1</h3><p>Webshop voor skateschoenen</p></div>
+            <span class="visit"><svg aria-hidden="true"><use href="#up"/></svg></span>
+          </div>
+          <span class="sr">Open website in nieuw tabblad</span>
+        </a>
       </div>
-      <div class="legacy" aria-hidden="true">
-        <div class="legacy-site">
-          <div class="old-head">
-            <div class="old-name"><svg><use href="#leaf"/></svg><div>Veld &amp; Vorm<small>HOVENIERSBEDRIJF</small></div></div>
-            <div class="old-contact">Uw hovenier in de regio Utrecht<br><u>Neem contact met ons op »</u></div>
-          </div>
-          <div class="greenbar"><b>Home</b><b>Over ons</b><b>Tuinontwerp</b><b>Tuinaanleg</b><b>Tuinonderhoud</b><b>Projecten</b><b>Contact</b></div>
-          <div class="old-body">
-            <div class="sidebar">
-              <strong>Hoofdmenu</strong>
-              <div class="old-links"><span>Home</span><span>Over ons</span><span>Onze diensten</span><span>Fotoalbum</span><span>Contact</span></div>
-              <strong>Contactgegevens</strong>
-              <div class="address"><b>Veld &amp; Vorm</b><br>Hoveniersbedrijf<br>Driebergen, Utrecht<br><u>Stuur een e-mail</u></div>
-            </div>
-            <div class="old-content">
-              <b class="welcome">Welkom op onze website!</b>
-              <p>Welkom op de website van Hoveniersbedrijf Veld &amp; Vorm uit Driebergen. Wij zijn gespecialiseerd in het ontwerpen, aanleggen en onderhouden van tuinen.</p>
-              <div class="snapshots">
-                <img src="assets/park.webp" width="850" height="478" alt="">
-                <img src="assets/vijver.webp" width="420" height="315" alt="">
-                <img src="assets/terras.webp" width="340" height="255" alt="">
-              </div>
-              <b class="services">Wat kunnen wij voor u betekenen?</b>
-              <p>Van het opnieuw bestraten van uw terras tot het onderhouden van uw tuin. Kijk eens rond op onze website voor meer informatie over onze werkzaamheden.</p>
-              <u>Klik hier voor meer informatie &gt;&gt;</u>
-            </div>
-            <div class="sidephoto"><strong>Uit ons fotoalbum</strong><img src="assets/vijver.webp" alt=""><u>Bekijk alle foto's »</u></div>
-          </div>
-        </div>
+    </section>
+
+    <section id="films" aria-labelledby="film-title">
+      <div class="heading">
+        <span class="number" aria-hidden="true">02</span>
+        <h2 id="film-title">3D Productfilms <em>(Concept)</em></h2>
+        <span class="note">Blender Cycles</span>
       </div>
-      <span class="caption before" aria-hidden="true">Oude situatie</span>
-      <span class="caption after" aria-hidden="true">Nieuwe versie</span>
-    </div>
-  </section>
-  <section id="werk" class="wrap work" aria-labelledby="projects">
-    <h2 id="projects">Drie live <em>voorbeelden</em><span>.</span></h2>
-    <div class="projects">
-      <a class="project" target="_blank" rel="noopener noreferrer" href="https://jumbootje1212.github.io/charvat-hoveniers-demo/">
-        <div class="shot"><img src="assets/charvat.webp" alt="" width="1000" height="649" loading="lazy"></div>
-        <div class="details"><div><h3>Peter Charvát Hoveniers</h3><p>Ambacht &amp; richtprijs-tool</p></div><span class="visit"><svg aria-hidden="true"><use href="#up"/></svg></span></div>
-        <span class="sr">Open in nieuw tabblad</span>
+      <div class="grid">
+        <a class="project" target="_blank" rel="noopener noreferrer" href="https://jumbootje1212.github.io/life-steel-3d-concept/">
+          <div class="preview">
+            <img src="assets/buitenkeuken.webp" alt="" width="1280" height="720" loading="lazy">
+            <span class="duration"><svg aria-hidden="true"><use href="#play"/></svg><time datetime="PT18S">00:18</time></span>
+          </div>
+          <div class="caption">
+            <div><h3>Modulaire buitenkeuken</h3><p>Beursloop · Vrijblijvend 3D-concept</p></div>
+            <span class="visit"><svg aria-hidden="true"><use href="#up"/></svg></span>
+          </div>
+          <span class="sr">Open film in nieuw tabblad</span>
+        </a>
+        <a class="project" target="_blank" rel="noopener noreferrer" href="https://jumbootje1212.github.io/gardenpod-3d-concept/">
+          <div class="preview">
+            <img src="assets/tuinkantoor.webp" alt="" width="1280" height="720" loading="lazy">
+            <span class="duration"><svg aria-hidden="true"><use href="#play"/></svg><time datetime="PT16S">00:16</time></span>
+          </div>
+          <div class="caption">
+            <div><h3>Modulair tuinkantoor</h3><p>Product-reveal · Vrijblijvend 3D-concept</p></div>
+            <span class="visit"><svg aria-hidden="true"><use href="#up"/></svg></span>
+          </div>
+          <span class="sr">Open film in nieuw tabblad</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="product" aria-labelledby="product-title">
+      <div class="heading">
+        <span class="number" aria-hidden="true">03</span>
+        <h2 id="product-title">Product / Micro-SaaS <em>Concept</em></h2>
+      </div>
+      <a class="project grid product" target="_blank" rel="noopener noreferrer" href="https://jumbootje1212.github.io/stukkenbinnen-demo/">
+        <div class="preview"><img src="assets/stukkenbinnen.png" width="1280" height="800" loading="lazy" alt="Klantoverzicht met de status van elk dossier"></div>
+        <div class="summary">
+          <h3>StukkenBinnen</h3>
+          <p>Met StukkenBinnen zien boekhouders per klant welke documenten nog ontbreken. Probeer de checklist en de herinneringen met voorbeeldgegevens.</p>
+          <span class="demo">Open interactieve demo <svg aria-hidden="true"><use href="#up"/></svg></span>
+          <span class="sr">in nieuw tabblad</span>
+        </div>
       </a>
-      <a class="project" target="_blank" rel="noopener noreferrer" href="https://kade-m1-studio.magneticmint18.chatgpt.site">
-        <div class="shot"><img src="assets/kade.webp" alt="" width="1000" height="649" loading="lazy"></div>
-        <div class="details"><div><h3>KADE M1</h3><p>Merk &amp; webshop</p></div><span class="visit"><svg aria-hidden="true"><use href="#up"/></svg></span></div>
-        <span class="sr">Open in nieuw tabblad</span>
-      </a>
-      <a class="project" target="_blank" rel="noopener noreferrer" href="https://jumbootje1212.github.io/vormhout-maatwerk-demo/">
-        <div class="shot"><img src="assets/vormhout.webp" alt="" width="1000" height="649" loading="lazy"></div>
-        <div class="details"><div><h3>Vormhout Maatwerk</h3><p>Interieurbouw &amp; richtprijs-tool</p></div><span class="visit"><svg aria-hidden="true"><use href="#up"/></svg></span></div>
-        <span class="sr">Open in nieuw tabblad</span>
-      </a>
+    </section>
+  </main>
+
+  <footer id="contact" aria-label="Contact">
+    <div class="wrap contact">
+      <div><h2>Silas Bolks</h2><p>Silas Studio · Driebergen, Utrecht</p></div>
+      <div class="actions">
+        <a href="mailto:silasbolks@gmail.com"><span>silasbolks@gmail.com</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+        <button id="copyEmail" type="button" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Kopieer e-mailadres</span></button>
+      </div>
     </div>
-  </section>
-</main>
-<footer id="contact" aria-label="Contact">
-  <div class="wrap contact">
-    <div><h2>Ik maak vrijblijvend een korte schets<br class="wide"> voor <em>jouw bedrijf</em><span>.</span></h2>
-    <p>We gaan alleen door als je het echt wat vindt.</p></div>
-    <div class="actions">
-      <a href="mailto:silasbolks@gmail.com" class="button"><span>silasbolks@gmail.com</span><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <button id="copyEmail" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Kopieer e-mailadres</span></button>
-    </div>
-  </div>
-</footer>
+  </footer>
 </body>
 </html>
