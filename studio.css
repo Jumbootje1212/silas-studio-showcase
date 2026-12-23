@@ -166,7 +166,8 @@ h3 { font-size: clamp(1.13rem, 1.65vw, 1.5rem); font-weight: 630; line-height: 1
 .product:hover .demo { color: var(--rust) }
 
 footer { background: var(--ink); color: var(--paper) }
-.contact { padding-block: clamp(50px, 6vw, 96px); gap: 28px }
+.contact { padding-block: clamp(50px, 6vw, 96px) 28px; gap: 28px }
+.disclaimer { padding-bottom: 32px; color: #c6c8c0; font-size: .93rem; text-wrap: balance }
 .contact p { color: #c6c8c0; margin-top: 8px }
 .actions a { font-size: clamp(1.28rem, 2.25vw, 2rem); letter-spacing: -.035em; gap: .45em }
 .actions a svg { color: var(--accent) }
